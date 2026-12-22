@@ -1,0 +1,67 @@
+C# GENERICS: ANSWERS WITHoUT EXAMPLES
+
+Q1: What is a generic class, and why use generics?
+A generic class uses a type parameter instead of one fixed data type, and you choose the actual type when you use it. This gives you reusable code, compile-time type safety, less casting and boxing, and easier maintenance.
+
+Q2: How does Container<T> work?
+It holds one item of type T. Add stores the item and Get returns it, so an integer container only accepts and returns integers.
+
+Q3: What are multiple type parameters?
+A generic type can have more than one placeholder, each chosen independently. For example, Pair<TKey, TValue> could hold a numeric student ID as the key and a name as the value.
+
+Q4: What is a generic method, such as Swap<T>?
+It is a method with its own type parameter. Swap takes two variables by reference, saves the first in a temporary variable, copies the second into the first, then puts the saved value into the second.
+
+Q5: How does FindMax<T> work?
+It requires T to implement IComparable<T>, so two values can be compared with CompareTo. It returns the first if it is greater than or equal to the second, and otherwise returns the second.
+
+Q6: What is a generic interface, such as IRepository<T>?
+It is a contract that works with a type parameter. A repository interface can define adding an item, getting it by ID and deleting it, while each implementing class decides which type it manages.
+
+Q7: What is the struct constraint?
+T must be a non-nullable value type, such as int, double or a custom struct.
+
+Q8: What is the class constraint?
+T must be a reference type, such as string, an array or a class. With nullable reference types enabled, "class" expects a non-nullable type, while "class?" also allows nullable ones.
+
+Q9: What is the new() constraint?
+T must have a public parameterless constructor, so the generic code can create new objects of that type.
+
+Q10: What is an interface constraint?
+T must implement a given interface, which lets you use its members. For example, a printer class can require items that know how to print themselves.
+
+Q11: What is a base class constraint?
+T must be the specified class or derive from it. If the base is Animal, then Dog is allowed and can use the animal's members.
+
+Q12: How do you apply multiple constraints?
+List them in one "where" clause, separated by commas. A class, struct or base class constraint goes first, then interfaces, then new(). You cannot combine struct with new(), because value types can already be created that way.
+
+Q13: What does default do?
+It gives the default value of a type: 0 for numbers, false for booleans, null for reference types, and a struct with all fields at their defaults.
+
+Q14: How does SafeList<T> work?
+It wraps a list and checks the index before reading. If the index is negative or too large, it returns default instead of throwing an exception.
+
+Q15: What is covariance (out)?
+It lets a producer of a more specific type be used as a producer of a more general one. A dog producer can serve as an animal producer. T can be returned but not accepted as an input.
+
+Q16: What is contravariance (in)?
+It lets a consumer of a general type be used as a consumer of a more specific one. Something that handles any animal can handle a dog. T can be accepted as an input but not returned.
+
+Q17: How do they differ?
+Covariance: keyword "out", T is used for output, conversion goes from specific to general.
+Contravariance: keyword "in", T is used for input, conversion goes from general to specific.
+In C#, both apply only to generic interfaces and delegates, and only between reference types.
+
+Q18: How do static members work?
+Each constructed type has its own copy. Counter<int> and Counter<string> keep separate counts.
+
+Q19: How can you inherit from a generic class?
+The child class can fix the type (a product repository that always uses strings) or stay generic and pass its own T to the parent.
+
+Q20: How does the expiring Cache<TKey, TValue> work?
+- It stores each value in a dictionary with its expiration time, and keys cannot be null.
+- Add saves or replaces an item and rejects a zero or negative duration.
+- Get returns the value, or default if the key is missing or expired.
+- Contains reports whether an unexpired item exists, and Remove deletes it.
+- Expired items are removed when accessed. This simple version is not thread-safe.
